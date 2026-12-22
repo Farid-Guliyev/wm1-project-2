@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Local copies of the course materials and generated API data
+/backend/
+/wm1-2026-fall-final-project-backend-fixed/
+/data/
+*.zip
+WM1_Project2_Student_Instructions.pdf

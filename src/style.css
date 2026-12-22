@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  background: #f5f7f2;
+  color: #143a32;
+  font: 1.125rem/1.5 system-ui, sans-serif;
+}
+
+.starter {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.starter h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 9vw, 4.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.starter [role="status"] {
+  justify-self: center;
+  padding: 0.45rem 1rem;
+  background: #e1ecdf;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+}
+
+.starter a {
+  margin-top: 1rem;
+  color: inherit;
+}

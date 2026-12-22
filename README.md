@@ -20,3 +20,21 @@ The default scenario is `campus-share`. If you used a different scenario before,
 Check [the active scenario](http://127.0.0.1:3001/api/meta) or open [Swagger](http://127.0.0.1:3001/api-docs/).
 
 For a demo, use `usr-001` as the owner of `lst-001` and `usr-021` as the borrower.
+
+## Run the frontend
+
+In a second terminal, open the root of this repo and run the following.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. The starter should show **CampusShare API connected**.
+Run `npm run build` to check the production build.
+
+- Add React Router routes in `src/App.jsx`. The home page is a temporary connection check.
+- Vite forwards `/api` and `/images` to the backend on port 3001.
+- Import `api` from `src/api/client.js`. Use `api('/listings')` for public data or
+  `api('/users/me', { userId })` for the selected account. The helper preserves pagination.
+- Keep prices in integer qəpik for calculations and divide by 100 to display AZN.
