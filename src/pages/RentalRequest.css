@@ -1,0 +1,79 @@
+.rental-page {
+  max-width: 40rem;
+  margin: 8vh auto;
+  padding: 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.rental-page a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.rental-page h1 {
+  margin: 2rem 0 0;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.rental-page p {
+  margin: 0.5rem 0 2rem;
+}
+
+.rental-fields {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 1rem;
+  border: 0;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.rental-fields legend {
+  font-size: 1.3rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.rental-fields label {
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.rental-fields input {
+  display: block;
+  margin-top: 0.35rem;
+  border: 1px solid #788f87;
+  border-radius: 0.5rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem;
+}
+
+.rental-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #143a32;
+  color: white;
+  padding: 1.25rem;
+  margin: 1.5rem 0 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.rental-total strong {
+  font-size: 1.35rem;
+}
+
+@media (max-width: 38rem) {
+  .rental-fields {
+    grid-template-columns: 1fr;
+  }
+}
