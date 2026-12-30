@@ -34,6 +34,12 @@ export function UserProvider({ children }) {
 
   useEffect(() => localStorage.setItem(KEY, userId), [userId])
 
+  useEffect(() => {
+    if (users.length && !users.some(u => u.id === userId)) {
+        setUserId(users[0].id)
+    }
+}, [users, userId])
+
   const user = users.find(u => u.id === userId) ?? null
 
   return (
