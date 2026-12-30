@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router'
 import { api } from './api/client.js'
+
 import UserSwitcher from './components/UserSwitcher.jsx'
 import { useUser } from './context/UserContext.jsx'
+import MyProfile from './pages/MyProfile.jsx'
 
 function Home() {
   const [status, setStatus] = useState('Checking the local API…')
@@ -57,7 +59,7 @@ function Navigation() {
       )}
 
       {user && (
-        <Link to={`/users/${user.id}`}>My Profile</Link>
+        <Link to="/profile">My Profile</Link>
       )}
     </nav>
   )
@@ -81,6 +83,8 @@ export default function App() {
             </main>
           }
         />
+
+        <Route path="/profile" element={<MyProfile />} />
       </Routes>
     </>
   )
