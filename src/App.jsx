@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Route, Routes } from 'react-router'
 import { api } from './api/client.js'
+import UserSwitcher from './components/UserSwitcher.jsx'
 
 function Home() {
   const [status, setStatus] = useState('Checking the local API…')
@@ -32,12 +33,15 @@ function Home() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="*" element={<main className="starter">
-        <h1>Page not found</h1>
-        <Link to="/">Back to CampusShare</Link>
-      </main>} />
-    </Routes>
+    <>
+      <UserSwitcher />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<main className="starter">
+          <h1>Page not found</h1>
+          <Link to="/">Back to CampusShare</Link>
+        </main>} />
+      </Routes>
+    </>
   )
 }
