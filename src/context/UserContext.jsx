@@ -4,6 +4,19 @@ import { api } from '../api/client.js'
 const UserContext = createContext(null)
 const KEY = 'campusshare:userId'
 
+async function fetchAllUsers(signal) {
+  const all = new Map()
+
+  for (let page = 1; ; page++) {
+    const { data } = await api(`/users?page=${page}`, { signal })
+    const before = all.size
+    data.forEach(user => all.set(user.id, user))
+    if (all.size === before) break // no new users left
+  }
+
+  return [...all.values()]
+}
+
 export function UserProvider({ children }) {
   const [users, setUsers] = useState([])
   const [userId, setUserId] = useState(() => localStorage.getItem(KEY) ?? 'usr-001')
@@ -11,11 +24,11 @@ export function UserProvider({ children }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    api('/users', { signal: controller.signal })
-      .then(({ data }) => setUsers(data))
-      .catch(err => {
-        if (!controller.signal.aborted) setError(err.message)
-      })
+    fetchAllUsers(controller.signal)
+        .then(setUsers)
+        .catch(err => {
+            if (!controller.signal.aborted) setError(err.message)
+        })
     return () => controller.abort()
   }, [])
 
