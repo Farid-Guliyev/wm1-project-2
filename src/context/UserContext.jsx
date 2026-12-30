@@ -38,12 +38,28 @@ export function UserProvider({ children }) {
     if (users.length && !users.some(u => u.id === userId)) {
         setUserId(users[0].id)
     }
-}, [users, userId])
+  }, [users, userId])
+
+
+  function updateUser(updatedUser) {
+    setUsers(currentUsers =>
+      currentUsers.map(user =>
+        user.id === updatedUser.id ? updatedUser : user
+      )
+    )
+  }
 
   const user = users.find(u => u.id === userId) ?? null
 
   return (
-    <UserContext value={{ users, user, userId, setUserId, error }}>
+    <UserContext value={{
+      users,
+      user,
+      userId,
+      setUserId,
+      error,
+      updateUser
+    }}>
       {children}
     </UserContext>
   )

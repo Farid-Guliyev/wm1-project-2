@@ -3,7 +3,7 @@ import { useUser } from '../context/UserContext.jsx'
 import { getMyProfile, updateMyProfile } from '../api/users.js'
 
 export default function MyProfile() {
-  const { userId } = useUser()
+  const { userId, updateUser } = useUser()
 
   const [profile, setProfile] = useState(null)
   const [name, setName] = useState('')
@@ -53,12 +53,15 @@ export default function MyProfile() {
         attributes: { collectionLocation },
       })
 
-      setProfile(data)
-      setName(data.name ?? '')
-      setCollectionLocation(
-        data.attributes?.collectionLocation ?? ''
-      )
-      setMessage('Profile updated successfully.')
+    setProfile(data)
+    setName(data.name ?? '')
+    setCollectionLocation(
+    data.attributes?.collectionLocation ?? ''
+    )
+
+    updateUser(data)
+
+    setMessage('Profile updated successfully.')
     } catch (err) {
       setError(err.message)
     } finally {
