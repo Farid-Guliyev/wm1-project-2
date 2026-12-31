@@ -15,6 +15,10 @@
   margin-top: 2rem;
 }
 
+.listing-grid > p {
+  white-space: nowrap;
+}
+
 .listing-card {
   overflow: hidden;
   border: 1px solid #ddd;
@@ -92,6 +96,76 @@
 .listing-pagination button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+.discover-filters {
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.filter-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filter-field input,
+.filter-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-actions button {
+  padding: 0.7rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-actions button[type="submit"] {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.discover-error {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d99;
+  border-radius: 6px;
+  color: #a12626;
 }
 
 @media (max-width: 600px) {

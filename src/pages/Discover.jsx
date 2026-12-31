@@ -8,6 +8,15 @@ import './Discover.css'
 
 const PAGE_LIMIT = 20
 
+const INITIAL_FILTERS = {
+  search: '',
+  categoryId: '',
+  providerId: '',
+  minPrice: '',
+  maxPrice: '',
+  available: '',
+}
+
 export default function Discover() {
   const { users } = useUser()
 
@@ -16,30 +25,50 @@ export default function Discover() {
   const [pagination, setPagination] = useState(null)
 
   const [page, setPage] = useState(1)
+  const [filters, setFilters] = useState(INITIAL_FILTERS)
+  const [appliedFilters, setAppliedFilters] = useState({})
+
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
 
+  // Retrieve categories.
   useEffect(() => {
     const controller = new AbortController()
 
-    async function loadData() {
+    getCategories(controller.signal)
+      .then(response => {
+        setCategories(response.data ?? [])
+      })
+      .catch(err => {
+        if (!controller.signal.aborted) {
+          setError(err.message || 'Failed to load categories.')
+        }
+      })
+
+    return () => controller.abort()
+  }, [retry])
+
+  // Retrieve listings whenever the page or applied filters change.
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadListings() {
       setLoading(true)
       setError('')
 
       try {
-        const [listingResponse, categoryResponse] = await Promise.all([
-          getListings({
+        const response = await getListings(
+          {
+            ...appliedFilters,
             page,
             limit: PAGE_LIMIT,
-          }, controller.signal),
+          },
+          controller.signal
+        )
 
-          getCategories(controller.signal),
-        ])
-
-        setListings(listingResponse.data ?? [])
-        setPagination(listingResponse.pagination ?? null)
-        setCategories(categoryResponse.data ?? [])
+        setListings(response.data ?? [])
+        setPagination(response.pagination ?? null)
       } catch (err) {
         if (!controller.signal.aborted) {
           setError(err.message || 'Failed to load listings.')
@@ -51,10 +80,58 @@ export default function Discover() {
       }
     }
 
-    loadData()
+    loadListings()
 
     return () => controller.abort()
-  }, [page, retry])
+  }, [page, appliedFilters, retry])
+
+  function handleFilterChange(event) {
+    const { name, value } = event.target
+
+    setFilters(current => ({
+      ...current,
+      [name]: value,
+    }))
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    const nextFilters = {}
+
+    if (filters.search.trim()) {
+      nextFilters.search = filters.search.trim()
+    }
+
+    if (filters.categoryId) {
+      nextFilters.categoryId = filters.categoryId
+    }
+
+    if (filters.providerId) {
+      nextFilters.providerId = filters.providerId
+    }
+
+    if (filters.minPrice !== '') {
+      nextFilters.minPrice = Number(filters.minPrice)
+    }
+
+    if (filters.maxPrice !== '') {
+      nextFilters.maxPrice = Number(filters.maxPrice)
+    }
+
+    if (filters.available !== '') {
+      nextFilters.available = filters.available
+    }
+
+    setPage(1)
+    setAppliedFilters(nextFilters)
+  }
+
+  function handleReset() {
+    setFilters(INITIAL_FILTERS)
+    setAppliedFilters({})
+    setPage(1)
+  }
 
   function getCategoryName(categoryId) {
     return categories.find(category => category.id === categoryId)?.name
@@ -70,73 +147,162 @@ export default function Discover() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  if (loading) {
-    return (
-      <main className="discover-page">
-        <h1>Discover</h1>
-        <p role="status">Loading listings...</p>
-      </main>
-    )
-  }
-
-  if (error) {
-    return (
-      <main className="discover-page">
-        <h1>Discover</h1>
-        <p role="alert">{error}</p>
-
-        <button onClick={() => setRetry(current => current + 1)}>
-          Try again
-        </button>
-      </main>
-    )
-  }
-
   return (
     <main className="discover-page">
       <h1>Discover</h1>
-
       <p>Browse equipment and services available on campus.</p>
 
-      <p className="listing-count">
-        Showing {listings.length} of {pagination?.totalItems ?? listings.length} listings
-      </p>
+      <form className="discover-filters" onSubmit={handleSubmit}>
+        <div className="filter-field">
+          <label htmlFor="search">Search listings</label>
+          <input
+            id="search"
+            name="search"
+            type="search"
+            placeholder="Search titles and descriptions..."
+            value={filters.search}
+            onChange={handleFilterChange}
+          />
+        </div>
 
-      <section className="listing-grid" aria-label="Available listings">
-        {listings.length === 0 ? (
-          <p>No listings found.</p>
-        ) : (
-          listings.map(listing => (
-            <ListingCard
-              key={listing.id}
-              listing={listing}
-              categoryName={getCategoryName(listing.categoryId)}
-              provider={getProvider(listing.providerId)}
-            />
-          ))
-        )}
-      </section>
-
-      {pagination && pagination.totalPages > 1 && (
-        <nav className="listing-pagination" aria-label="Listing pages">
-          <button
-            disabled={!pagination.hasPreviousPage}
-            onClick={() => changePage(page - 1)}
+        <div className="filter-field">
+          <label htmlFor="categoryId">Category</label>
+          <select
+            id="categoryId"
+            name="categoryId"
+            value={filters.categoryId}
+            onChange={handleFilterChange}
           >
-            Previous
-          </button>
+            <option value="">All categories</option>
+            {categories.map(category => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-          <span>
-            Page {pagination.page} of {pagination.totalPages}
-          </span>
+        <div className="filter-field">
+            <label htmlFor="providerId">Provider</label>
+            <select
+                id="providerId"
+                name="providerId"
+                value={filters.providerId}
+                onChange={handleFilterChange}
+            >
+                <option value="">All providers</option>
+                {users
+                .filter(user => user.roles?.includes('provider'))
+                .map(provider => (
+                    <option key={provider.id} value={provider.id}>
+                    {provider.name}
+                    </option>
+                ))}
+            </select>
+        </div>
 
-          <button
-            disabled={!pagination.hasNextPage}
-            onClick={() => changePage(page + 1)}
+        <div className="filter-field">
+          <label htmlFor="minPrice">Minimum price</label>
+          <input
+            id="minPrice"
+            name="minPrice"
+            type="number"
+            min="0"
+            placeholder="No minimum"
+            value={filters.minPrice}
+            onChange={handleFilterChange}
+          />
+        </div>
+
+        <div className="filter-field">
+          <label htmlFor="maxPrice">Maximum price</label>
+          <input
+            id="maxPrice"
+            name="maxPrice"
+            type="number"
+            min="0"
+            placeholder="No maximum"
+            value={filters.maxPrice}
+            onChange={handleFilterChange}
+          />
+        </div>
+
+        <div className="filter-field">
+          <label htmlFor="available">Availability</label>
+          <select
+            id="available"
+            name="available"
+            value={filters.available}
+            onChange={handleFilterChange}
           >
-            Next
+            <option value="">All listings</option>
+            <option value="true">Available only</option>
+            <option value="false">Unavailable only</option>
+          </select>
+        </div>
+
+        <div className="filter-actions">
+          <button type="submit">Apply filters</button>
+          <button type="button" onClick={handleReset}>
+            Reset filters
           </button>
-        </nav>
+        </div>
+      </form>
+
+      {error && (
+        <div role="alert" className="discover-error">
+          <p>{error}</p>
+          <button onClick={() => setRetry(current => current + 1)}>
+            Try again
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <p role="status">Loading listings...</p>
+      ) : (
+        <>
+          <p className="listing-count">
+            Showing {listings.length} of {pagination?.totalItems ?? listings.length} listings
+          </p>
+
+          <section className="listing-grid" aria-label="Available listings">
+            {listings.length === 0 ? (
+              <p>No listings found. Try changing your filters.</p>
+            ) : (
+              listings.map(listing => (
+                <ListingCard
+                  key={listing.id}
+                  listing={listing}
+                  categoryName={getCategoryName(listing.categoryId)}
+                  provider={getProvider(listing.providerId)}
+                />
+              ))
+            )}
+          </section>
+
+          {pagination && pagination.totalPages > 1 && (
+            <nav className="listing-pagination" aria-label="Listing pages">
+              <button
+                disabled={!pagination.hasPreviousPage}
+                onClick={() => changePage(page - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {pagination.page} of {pagination.totalPages}
+              </span>
+
+              <button
+                disabled={!pagination.hasNextPage}
+                onClick={() => changePage(page + 1)}
+              >
+                Next
+              </button>
+            </nav>
+          )}
+        </>
       )}
     </main>
   )
