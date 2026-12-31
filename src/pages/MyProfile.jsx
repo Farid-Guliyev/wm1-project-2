@@ -74,47 +74,106 @@ export default function MyProfile() {
   if (!profile) return null
 
   return (
-    <main className="starter">
-      <h1>My Profile</h1>
+    <main className="my-profile-page">
+        <section className="my-profile-card">
+        <header className="my-profile-header">
+            {profile.avatarUrl ? (
+            <img
+                src={profile.avatarUrl}
+                alt={`${profile.name}'s avatar`}
+                className="my-profile-avatar"
+            />
+            ) : (
+            <div className="my-profile-avatar-placeholder">
+                {profile.name?.charAt(0).toUpperCase() || '?'}
+            </div>
+            )}
 
-      <section>
-        <p><strong>Location:</strong> {profile.location || 'Not specified'}</p>
-        <p>
-          <strong>Roles:</strong> {profile.roles?.join(', ') || 'None'}
-        </p>
-        <p>
-          <strong>University:</strong>{' '}
-          {profile.attributes?.universityAffiliation || 'Not specified'}
-        </p>
-      </section>
+            <div className="my-profile-heading">
+            <h1>{profile.name}</h1>
 
-      <form onSubmit={handleSubmit}>
-        <h2>Edit profile</h2>
+            <div className="my-profile-roles">
+                {profile.roles?.map(role => (
+                <span key={role} className="my-profile-role">
+                    {role}
+                </span>
+                ))}
+            </div>
+            </div>
+        </header>
 
-        <label>
-          Name
-          <input
-            value={name}
-            onChange={event => setName(event.target.value)}
-            required
-          />
-        </label>
+        <section className="my-profile-details">
+            <h2>Profile information</h2>
 
-        <label>
-          Collection location
-          <input
-            value={collectionLocation}
-            onChange={event => setCollectionLocation(event.target.value)}
-          />
-        </label>
+            <div className="my-profile-detail">
+            <span className="my-profile-detail-label">Location</span>
+            <span className="my-profile-detail-value">
+                {profile.location || 'Not specified'}
+            </span>
+            </div>
 
-        <button type="submit" disabled={saving}>
-          {saving ? 'Saving…' : 'Save changes'}
-        </button>
-      </form>
+            <div className="my-profile-detail">
+            <span className="my-profile-detail-label">University</span>
+            <span className="my-profile-detail-value">
+                {profile.attributes?.universityAffiliation || 'Not specified'}
+            </span>
+            </div>
 
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error}</p>}
+            <div className="my-profile-detail">
+            <span className="my-profile-detail-label">
+                Collection location
+            </span>
+            <span className="my-profile-detail-value">
+                {profile.attributes?.collectionLocation || 'Not specified'}
+            </span>
+            </div>
+        </section>
+
+        <section className="my-profile-edit">
+            <h2>Edit profile</h2>
+
+            <form className="my-profile-form" onSubmit={handleSubmit}>
+            <label>
+                Name
+                <input
+                value={name}
+                onChange={event => setName(event.target.value)}
+                required
+                />
+            </label>
+
+            <label>
+                Collection location
+                <input
+                value={collectionLocation}
+                onChange={event =>
+                    setCollectionLocation(event.target.value)
+                }
+                />
+            </label>
+
+            <button
+                type="submit"
+                className="my-profile-save-button"
+                disabled={saving}
+            >
+                {saving ? 'Saving…' : 'Save changes'}
+            </button>
+            </form>
+
+            {message && (
+            <p className="my-profile-message my-profile-success" role="status">
+                {message}
+            </p>
+            )}
+
+            {error && (
+            <p className="my-profile-message my-profile-error" role="alert">
+                {error}
+            </p>
+            )}
+        </section>
+        </section>
     </main>
-  )
+    )
 }

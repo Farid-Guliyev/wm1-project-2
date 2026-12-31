@@ -50,47 +50,67 @@ export default function PublicProfile() {
 
   if (!profile) return null
 
-  return (
-    <main className="starter">
-      <h1>Public Profile</h1>
+  
+    return (
+    <main className="public-profile-page">
+        <Link to="/" className="profile-back-link">
+        ← Back to CampusShare
+        </Link>
 
-      <section className="public-profile">
-        {profile.avatarUrl ? (
-          <img
-            src={profile.avatarUrl}
-            alt={`${profile.name}'s avatar`}
-            className="user-avatar"
-          />
-        ) : (
-          <div className="user-avatar-placeholder">
-            {profile.name?.charAt(0).toUpperCase() || '?'}
-          </div>
-        )}
+        <section className="public-profile-card">
+        <header className="public-profile-header">
+            {profile.avatarUrl ? (
+            <img
+                src={profile.avatarUrl}
+                alt={`${profile.name}'s avatar`}
+                className="public-profile-avatar"
+            />
+            ) : (
+            <div className="public-profile-avatar-placeholder">
+                {profile.name?.charAt(0).toUpperCase() || '?'}
+            </div>
+            )}
 
-        <h2>{profile.name}</h2>
+            <div className="public-profile-heading">
+            <h1>{profile.name}</h1>
 
-        <p>
-          <strong>Roles:</strong>{' '}
-          {profile.roles?.join(', ') || 'Not specified'}
-        </p>
+            <div className="public-profile-roles">
+                {profile.roles?.map(role => (
+                <span key={role} className="public-profile-role">
+                    {role}
+                </span>
+                ))}
+            </div>
+            </div>
+        </header>
 
-        <p>
-          <strong>Location:</strong>{' '}
-          {profile.location || 'Not specified'}
-        </p>
+        <div className="public-profile-details">
+            <h2>Profile information</h2>
 
-        <p>
-          <strong>University:</strong>{' '}
-          {profile.attributes?.universityAffiliation || 'Not specified'}
-        </p>
+            <div className="public-profile-detail">
+            <span className="public-profile-detail-label">Location</span>
+            <span className="public-profile-detail-value">
+                {profile.location || 'Not specified'}
+            </span>
+            </div>
 
-        <p>
-          <strong>Collection location:</strong>{' '}
-          {profile.attributes?.collectionLocation || 'Not specified'}
-        </p>
-      </section>
+            <div className="public-profile-detail">
+            <span className="public-profile-detail-label">University</span>
+            <span className="public-profile-detail-value">
+                {profile.attributes?.universityAffiliation || 'Not specified'}
+            </span>
+            </div>
 
-      <Link to="/">Back to CampusShare</Link>
+            <div className="public-profile-detail">
+            <span className="public-profile-detail-label">
+                Collection location
+            </span>
+            <span className="public-profile-detail-value">
+                {profile.attributes?.collectionLocation || 'Not specified'}
+            </span>
+            </div>
+        </div>
+        </section>
     </main>
-  )
+    )
 }
