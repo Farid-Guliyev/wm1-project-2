@@ -17,6 +17,7 @@ const INITIAL_FILTERS = {
   available: '',
   condition: '',
   maxRentalDays: '',
+  sort: 'createdAt-desc',
 }
 
 export default function Discover() {
@@ -28,7 +29,10 @@ export default function Discover() {
 
   const [page, setPage] = useState(1)
   const [filters, setFilters] = useState(INITIAL_FILTERS)
-  const [appliedFilters, setAppliedFilters] = useState({})
+  const [appliedFilters, setAppliedFilters] = useState({
+    sort: 'createdAt',
+    order: 'desc',
+  })
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -133,13 +137,21 @@ export default function Discover() {
       nextFilters.maxRentalDays = Number(filters.maxRentalDays)
     }
 
+    const [sort, order] = filters.sort.split('-')
+
+    nextFilters.sort = sort
+    nextFilters.order = order
+
     setPage(1)
     setAppliedFilters(nextFilters)
   }
 
   function handleReset() {
     setFilters(INITIAL_FILTERS)
-    setAppliedFilters({})
+    setAppliedFilters({
+        sort: 'createdAt',
+        order: 'desc',
+    })
     setPage(1)
   }
 
@@ -279,6 +291,36 @@ export default function Discover() {
                 value={filters.maxRentalDays}
                 onChange={handleFilterChange}
             />
+        </div>
+
+        <div className="filter-field">
+            <label htmlFor="sort">Sort by</label>
+            <select
+                id="sort"
+                name="sort"
+                value={filters.sort}
+                onChange={handleFilterChange}
+            >
+                <optgroup label="Price">
+                    <option value="price-asc">Lowest price first</option>
+                    <option value="price-desc">Highest price first</option>
+                </optgroup>
+
+                <optgroup label="Title">
+                    <option value="title-asc">Title: A–Z</option>
+                    <option value="title-desc">Title: Z–A</option>
+                </optgroup>
+
+                <optgroup label="Date added">
+                    <option value="createdAt-desc">Newest first</option>
+                    <option value="createdAt-asc">Oldest first</option>
+                </optgroup>
+
+                <optgroup label="Last updated">
+                    <option value="updatedAt-desc">Recently updated</option>
+                    <option value="updatedAt-asc">Least recently updated</option>
+                </optgroup>
+            </select>
         </div>
 
         <div className="filter-actions">
