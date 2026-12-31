@@ -17,6 +17,7 @@ export default function MyProfile() {
     const controller = new AbortController()
 
     setLoading(true)
+    setProfile(null)
     setError('')
     setMessage('')
 
