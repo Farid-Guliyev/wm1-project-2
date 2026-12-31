@@ -50,11 +50,10 @@ function Navigation() {
 
   return (
     <nav className="main-navigation">
+      <Link to="/listings">Discover</Link>
+
       {canDiscover && (
-        <>
-          <Link to="/listings">Discover</Link>
-          <Link to="/favourites">Favourites</Link>
-        </>
+        <Link to="/favourites">Favourites</Link>
       )}
 
       {roles.includes('provider') && (

@@ -46,3 +46,20 @@
   font-size: 12px;
   text-transform: capitalize;
 }
+
+.user-load-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: #a12626;
+  font-size: 0.9rem;
+}
+
+.user-load-error button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}

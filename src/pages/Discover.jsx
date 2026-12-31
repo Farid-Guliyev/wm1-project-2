@@ -334,7 +334,11 @@ export default function Discover() {
       {error && (
         <div role="alert" className="discover-error">
           <p>{error}</p>
-          <button onClick={() => setRetry(current => current + 1)}>
+          <button
+            type="button"
+            className="retry-button"
+            onClick={() => setRetry(current => current + 1)}
+          >
             Try again
           </button>
         </div>

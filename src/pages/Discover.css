@@ -168,6 +168,23 @@
   color: #a12626;
 }
 
+.retry-button,
+.user-load-error button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  color: #333;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.retry-button:hover,
+.user-load-error button:hover {
+  background: #f0f0f0;
+}
+
 @media (max-width: 600px) {
   .discover-page {
     padding: 1rem;
