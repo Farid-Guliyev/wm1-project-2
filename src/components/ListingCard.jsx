@@ -28,7 +28,9 @@ export default function ListingCard({ listing, categoryName, provider }) {
         <p className="listing-description">{listing.description}</p>
 
         <p className="listing-price">
-          {listing.price} / {listing.pricingUnit}
+          {Number(listing.price) === 0
+            ? 'Free'
+            : `${listing.price} AZN/${listing.pricingUnit}`}
         </p>
 
         <div className="listing-details">
