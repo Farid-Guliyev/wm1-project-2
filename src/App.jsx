@@ -5,6 +5,7 @@ import { api } from './api/client.js'
 import UserSwitcher from './components/UserSwitcher.jsx'
 import { useUser } from './context/UserContext.jsx'
 import MyProfile from './pages/MyProfile.jsx'
+import PublicProfile from './pages/PublicProfile.jsx'
 
 function Home() {
   const [status, setStatus] = useState('Checking the local API…')
@@ -73,6 +74,8 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/profile" element={<MyProfile />} />
+        <Route path="/users/:id" element={<PublicProfile />} />
 
         <Route
           path="*"
@@ -83,8 +86,6 @@ export default function App() {
             </main>
           }
         />
-
-        <Route path="/profile" element={<MyProfile />} />
       </Routes>
     </>
   )
