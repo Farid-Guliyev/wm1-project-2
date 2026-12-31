@@ -6,6 +6,7 @@ import UserSwitcher from './components/UserSwitcher.jsx'
 import { useUser } from './context/UserContext.jsx'
 import MyProfile from './pages/MyProfile.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
+import './App.css'
 
 function Home() {
   const [status, setStatus] = useState('Checking the local API…')

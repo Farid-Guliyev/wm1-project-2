@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
+
 import { getPublicProfile } from '../api/users.js'
+import './PublicProfile.css'
 
 export default function PublicProfile() {
   const { id } = useParams()

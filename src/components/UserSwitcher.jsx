@@ -1,4 +1,5 @@
 import { useUser } from '../context/UserContext.jsx'
+import './UserSwitcher.css'
 
 export default function UserSwitcher() {
   const { users, user, userId, setUserId, error } = useUser()

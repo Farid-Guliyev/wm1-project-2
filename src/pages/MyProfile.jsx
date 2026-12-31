@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+
 import { useUser } from '../context/UserContext.jsx'
 import { getMyProfile, updateMyProfile } from '../api/users.js'
+import './MyProfile.css'
 
 export default function MyProfile() {
   const { userId, updateUser } = useUser()
