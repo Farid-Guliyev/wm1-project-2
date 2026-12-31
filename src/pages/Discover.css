@@ -1,0 +1,101 @@
+.discover-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.discover-page h1 {
+  margin-bottom: 0.5rem;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.listing-card {
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.listing-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.listing-content {
+  padding: 1rem;
+}
+
+.listing-content h2 {
+  margin: 0.5rem 0;
+}
+
+.listing-content p {
+  margin: 0.5rem 0;
+}
+
+.listing-category {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.listing-price {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.listing-status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 5px;
+  font-size: 0.85rem;
+}
+
+.listing-status.available {
+  background: #e1f5e5;
+  color: #216b35;
+}
+
+.listing-status.unavailable {
+  background: #fce4e4;
+  color: #a12626;
+}
+
+.listing-count {
+  margin-top: 1rem;
+  color: #666;
+}
+
+.listing-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.listing-pagination button {
+  padding: 0.65rem 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.listing-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .discover-page {
+    padding: 1rem;
+  }
+}

@@ -6,6 +6,7 @@ import UserSwitcher from './components/UserSwitcher.jsx'
 import { useUser } from './context/UserContext.jsx'
 import MyProfile from './pages/MyProfile.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
+import Discover from './pages/Discover.jsx'
 import './App.css'
 
 function Home() {
@@ -77,6 +78,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/profile" element={<MyProfile />} />
         <Route path="/users/:id" element={<PublicProfile />} />
+        <Route path="/listings" element={<Discover />} />
 
         <Route
           path="*"
