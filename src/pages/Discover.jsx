@@ -15,6 +15,8 @@ const INITIAL_FILTERS = {
   minPrice: '',
   maxPrice: '',
   available: '',
+  condition: '',
+  maxRentalDays: '',
 }
 
 export default function Discover() {
@@ -121,6 +123,14 @@ export default function Discover() {
 
     if (filters.available !== '') {
       nextFilters.available = filters.available
+    }
+
+    if (filters.condition) {
+      nextFilters.condition = filters.condition
+    }
+
+    if (filters.maxRentalDays !== '') {
+      nextFilters.maxRentalDays = Number(filters.maxRentalDays)
     }
 
     setPage(1)
@@ -239,6 +249,36 @@ export default function Discover() {
             <option value="true">Available only</option>
             <option value="false">Unavailable only</option>
           </select>
+        </div>
+
+        <div className="filter-field">
+            <label htmlFor="condition">Condition</label>
+            <select
+                id="condition"
+                name="condition"
+                value={filters.condition}
+                onChange={handleFilterChange}
+            >
+                <option value="">All conditions</option>
+                <option value="new">New</option>
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+                <option value="poor">Poor</option>
+            </select>
+        </div>
+
+        <div className="filter-field">
+            <label htmlFor="maxRentalDays">Minimum rental duration (days)</label>
+            <input
+                id="maxRentalDays"
+                name="maxRentalDays"
+                type="number"
+                min="1"
+                placeholder="Any duration"
+                value={filters.maxRentalDays}
+                onChange={handleFilterChange}
+            />
         </div>
 
         <div className="filter-actions">
