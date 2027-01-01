@@ -7,6 +7,8 @@ import { useUser } from './context/UserContext.jsx'
 import MyProfile from './pages/MyProfile.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
 import './App.css'
+import Transactions from './pages/Transactions.jsx'
+import TransactionDetails from './pages/TransactionDetails.jsx'
 
 function Home() {
   const [status, setStatus] = useState('Checking the local API…')
@@ -60,6 +62,7 @@ function Navigation() {
         <Link to="/my-listings">My Listings</Link>
       )}
 
+      {user && <Link to="/transactions">Transactions</Link>}
       {user && (
         <Link to="/profile">My Profile</Link>
       )}
@@ -76,6 +79,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/transactions" element={<Transactions />} />
+        <Route path="/transactions/:id" element={<TransactionDetails />} />
         <Route path="/users/:id" element={<PublicProfile />} />
 
         <Route

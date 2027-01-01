@@ -1,0 +1,81 @@
+.rentals {
+  max-width: 940px;
+  margin: 36px auto;
+  padding: 0 20px 40px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.rentals a { color: inherit; }
+.rentals h1 { margin: 16px 0; letter-spacing: -0.04em; }
+.rentals h2 { margin: 28px 0 10px; font-size: 1.2rem; }
+.rentals small { display: block; color: #536861; font-size: 0.9rem; }
+.rentals strong, .rentals [role="alert"] { color: #a33515; }
+.rentals strong { margin-left: 8px; }
+
+.rental-tabs, .rental-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rentals :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #bbcdc4;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.rentals button { cursor: pointer; }
+.rentals button:disabled { opacity: .6; cursor: wait; }
+.rental-tabs button:last-child { margin-left: auto; }
+.rentals button[aria-pressed="true"], .rental-actions button:first-child {
+  background: #143a32;
+  border-color: #143a32;
+  color: white;
+}
+
+.rental-list, .rental-info, .rental-history {
+  background: white;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #d9e1da;
+  border-radius: 12px;
+}
+
+.rental-list li + li, .rental-history li + li { border-top: 1px solid #e5eae4; }
+.rental-list a {
+  display: grid;
+  grid-template-columns: 1fr 180px 100px;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 18px;
+  text-decoration: none;
+}
+.rental-list a:hover { background: #eef5ed; }
+.rental-list a:hover b { text-decoration: underline; }
+.rental-list a span:last-child { text-align: right; }
+.rental-status { font-weight: 550; }
+.rental-details { max-width: 680px; }
+.rental-info {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  padding: 18px;
+  gap: 10px;
+  margin: 16px 0;
+}
+.rental-info dd { margin: 0; }
+.rental-history li { padding: 12px 18px; }
+.empty-rentals { color: #536861; margin: 0; }
+
+@media (max-width: 680px) {
+  .user-header, .main-navigation { flex-wrap: wrap; gap: 12px; }
+  .user-header select { max-width: 100%; }
+  .rental-list a { grid-template-columns: 1fr auto; }
+  .rental-list a span:first-child { grid-column: 1 / -1; }
+  .rental-tabs button:last-child { margin-left: 0; }
+}
