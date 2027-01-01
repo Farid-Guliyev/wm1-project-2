@@ -7,6 +7,7 @@ import { useUser } from './context/UserContext.jsx'
 import MyProfile from './pages/MyProfile.jsx'
 import PublicProfile from './pages/PublicProfile.jsx'
 import './App.css'
+import Dashboard from './pages/Dashboard.jsx'
 import Transactions from './pages/Transactions.jsx'
 import TransactionDetails from './pages/TransactionDetails.jsx'
 
@@ -62,9 +63,12 @@ function Navigation() {
         <Link to="/my-listings">My Listings</Link>
       )}
 
-      {user && <Link to="/transactions">Transactions</Link>}
       {user && (
-        <Link to="/profile">My Profile</Link>
+        <>
+          <Link to="/transactions">Transactions</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/profile">My Profile</Link>
+        </>
       )}
     </nav>
   )
@@ -79,6 +83,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/profile" element={<MyProfile />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/transactions" element={<Transactions />} />
         <Route path="/transactions/:id" element={<TransactionDetails />} />
         <Route path="/users/:id" element={<PublicProfile />} />

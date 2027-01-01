@@ -79,3 +79,31 @@
   .rental-list a span:first-child { grid-column: 1 / -1; }
   .rental-tabs button:last-child { margin-left: 0; }
 }
+
+.dashboard-heading, .history-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+.history-filters { margin-bottom: 12px; }
+.history-filters input { flex: 1; min-width: 150px; }
+.rental-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+  background: #143a32;
+  color: white;
+  margin: 0;
+  padding: 20px;
+  border-radius: 12px;
+}
+.rental-stats dt { color: #d7e6da; font-size: .9rem; }
+.rental-stats dd { margin: 4px 0 0; font-size: 1.5rem; font-weight: 600; }
+
+@media (max-width: 500px) {
+  .rental-stats { grid-template-columns: 1fr 1fr; padding: 16px; }
+  .rental-stats dd { font-size: 1.15rem; }
+  .history-filters > * { width: 100%; }
+}
