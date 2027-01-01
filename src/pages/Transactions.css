@@ -107,3 +107,9 @@
   .rental-stats dd { font-size: 1.15rem; }
   .history-filters > * { width: 100%; }
 }
+
+.review-form, .review-form label { display: grid; gap: 8px; }
+.review-form { gap: 14px; }
+.review-form textarea { resize: vertical; }
+.review-form :is(select, button) { justify-self: start; }
+.review-form button { background: #143a32; color: white; }

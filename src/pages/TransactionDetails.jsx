@@ -4,6 +4,7 @@ import { useUser } from '../context/UserContext.jsx'
 import { api } from '../api/client.js'
 import { changeStatus } from '../api/transactions.js'
 import { allowedActions, money, statusLabels, todayInBaku } from '../transactions/model.js'
+import ReviewForm from '../components/ReviewForm.jsx'
 import { Status } from '../components/TransactionList.jsx'
 
 const labels = {
@@ -94,6 +95,7 @@ function Rental({ id, userId, users }) {
           </li>
         ))}
       </ol>
+      <ReviewForm transaction={rental} userId={userId} />
     </>
   )
 }
