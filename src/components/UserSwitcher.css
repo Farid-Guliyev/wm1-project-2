@@ -1,0 +1,48 @@
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.user-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar,
+.user-avatar-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.user-avatar {
+  object-fit: cover;
+}
+
+.user-avatar-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e5e7eb;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.user-roles {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.role-badge {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #e5e7eb;
+  font-size: 12px;
+  text-transform: capitalize;
+}
