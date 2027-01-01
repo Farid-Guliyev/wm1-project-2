@@ -1,84 +1,6 @@
 import { Link } from "react-router";
 import { useMyListings } from "../hooks/useMyListings";
-
-function formatPrice(price) {
-  return `${(price / 100).toFixed(2)} AZN`;
-}
-
-function ListingCard({ listing, onChangeStatus, onArchive, saving }) {
-  const isArchived = listing.status === "archived";
-  const isActive = listing.status === "active";
-
-  return (
-    <article className="listing-card">
-      <div className="listing-card-header">
-        <h3>{listing.title}</h3>
-
-        <span className={`status status-${listing.status}`}>
-          {listing.status}
-        </span>
-      </div>
-
-      <p>{listing.description}</p>
-
-      <div className="listing-details">
-        <p>
-          <strong>Price:</strong>{" "}
-          {listing.price === 0 ? "Free" : `${formatPrice(listing.price)} / day`}
-        </p>
-
-        <p>
-          <strong>Quantity:</strong> {listing.quantity}
-        </p>
-
-        <p>
-          <strong>Condition:</strong>{" "}
-          {listing.attributes?.condition ?? "Not specified"}
-        </p>
-
-        <p>
-          <strong>Maximum rental:</strong>{" "}
-          {listing.attributes?.maxRentalDays ?? "N/A"} days
-        </p>
-
-        <p>
-          <strong>Pickup:</strong>{" "}
-          {listing.attributes?.collectionLocation ?? "Not specified"}
-        </p>
-      </div>
-
-      {!isArchived ? (
-        <div className="listing-actions">
-          <Link to={`/listings/${listing.id}/edit`}>Edit Listing</Link>
-
-          <Link to={`/listings/${listing.id}/availability`}>
-            Manage Availability
-          </Link>
-
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() =>
-              onChangeStatus(listing.id, isActive ? "inactive" : "active")
-            }
-          >
-            {isActive ? "Deactivate" : "Activate"}
-          </button>
-
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => onArchive(listing.id)}
-          >
-            Archive
-          </button>
-        </div>
-      ) : (
-        <p className="archived-message">This listing has been archived.</p>
-      )}
-    </article>
-  );
-}
+import MyListingCard from "../components/MyListingCard";
 
 export default function MyListingsPage({ userId }) {
   const { listings, loading, error, saving, refresh, archive, changeStatus } =
@@ -136,18 +58,19 @@ export default function MyListingsPage({ userId }) {
         <div className="empty-state">
           <h2>No listings yet</h2>
           <p>You haven't created any listings.</p>
-
           <Link to="/listings/new">Create your first listing</Link>
         </div>
       )}
 
       {listings.length > 0 && (
         <>
-          <p className="listing-count">Total listings: {listings.length}</p>
+          <p className="listing-count">
+            Total listings: {listings.length}
+          </p>
 
           <section className="listings-grid">
             {listings.map((listing) => (
-              <ListingCard
+              <MyListingCard
                 key={listing.id}
                 listing={listing}
                 onChangeStatus={handleChangeStatus}
